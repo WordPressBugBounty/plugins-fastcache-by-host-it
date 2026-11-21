@@ -4,7 +4,7 @@ Tags: cache, speed, seo, cdn, varnish
 Requires at least: 6.0.0
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable Tag: 1.7.15
+Stable Tag: 1.7.16
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -151,6 +151,11 @@ R: È fortemente consigliato rimuovere altri plugin di caching.
 15. Menu
 
 == Changelog ==
+1.7.16
+Sicurezza: la pulizia della cache CDN tramite richiesta AJAX ora richiede un utente autenticato con permessi di gestione dei contenuti. In precedenza poteva essere avviata senza autenticazione, permettendo di svuotare ripetutamente la cache CDN e sovraccaricare il sito.
+Sicurezza: le pagine protette da password non vengono più salvate nella cache condivisa. In precedenza, se il primo a visitare la pagina dopo uno svuotamento era un utente che aveva inserito la password, la versione sbloccata poteva essere servita ai visitatori anonimi. Lo stesso vale per i moduli dei commenti precompilati con i dati di chi ha commentato. Nessuna impostazione da modificare.
+Aggiornamento di sicurezza consigliato a tutti i siti.
+
 1.7.15
 Sicurezza: con l'ottimizzazione delle immagini attiva, il testo che WordPress, il tema o altri plugin stampano già codificato (termine di ricerca, commenti, contenuto degli articoli, valori degli attributi, dati negli script inline) poteva tornare a essere markup HTML attivo nella pagina servita e nella copia in page cache (Cross-Site Scripting). Le opzioni "Decode HTML entities", "Decode UTF-8 HTML entities" e "Decode text entities" ora convertono solo i caratteri non ASCII (lettere accentate, simboli, emoji): le entità dei caratteri significativi per l'HTML restano codificate. Nessuna impostazione da modificare.
 Dopo l'aggiornamento la page cache viene svuotata automaticamente alla prima richiesta e rigenerata con il nuovo codice. Aggiornamento consigliato a tutti i siti.

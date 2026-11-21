@@ -242,10 +242,23 @@ class PageCache {
 			return false;
 		}
 
-		// WooCommerce session cookies are always excluded (same names as the htaccess pattern), so saved settings cannot drop them (Bug#34406).
-		$woo_cookies    = [ 'woocommerce_items_in_cart', 'woocommerce_cart_hash', 'wp_woocommerce_session_' ];
+		// Cookies that mark a personalized / access-controlled response which must NEVER be written to
+		// the shared page cache (SEC-005):
+		//  - wp-postpass_*   : the visitor unlocked a password-protected post; the response is its
+		//                      private content and must not be cached and served to anonymous users.
+		//  - comment_author_*: the comment form is pre-filled with the commenter's name/email; caching
+		//                      that response would leak their e-mail to every other visitor.
+		//  - woocommerce_*   : cart/session state (Bug#34406).
+		// These are mandatory and cannot be dropped via saved settings.
+		$mandatory_cookies = [
+			'wp-postpass_',
+			'comment_author_',
+			'woocommerce_items_in_cart',
+			'woocommerce_cart_hash',
+			'wp_woocommerce_session_',
+		];
 		$cookie_exclude = array_values( array_unique( array_merge(
-			$woo_cookies,
+			$mandatory_cookies,
 			Utility::sanitizeCookieExcludeList( $params->get( 'cache_cookie_exclude', [ 'cmplz_' ] ) )
 		) ) );
 		foreach ( $cookie_exclude as $cookie_prefix ) {

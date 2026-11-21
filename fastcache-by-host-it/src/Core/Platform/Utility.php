@@ -853,7 +853,9 @@ class Utility implements UtilityInterface {
 	 * @param array  $exclude_paths  URI prefixes to exclude (used for main site to skip subsite paths)
 	 */
 	private static function buildSiteHtaccessRules( $cache_base, $site_prefix, array $exclude_paths ) {
-		$cookie_pattern = 'wordpress_logged_in|comment_author_|woocommerce_items_in_cart|woocommerce_cart_hash|wp_woocommerce_session_';
+		// wp-postpass_ marks a visitor who unlocked a password-protected post: never serve them (or
+		// cache for them) the shared static file, or the private content leaks to everyone (SEC-005).
+		$cookie_pattern = 'wordpress_logged_in|comment_author_|wp-postpass_|woocommerce_items_in_cart|woocommerce_cart_hash|wp_woocommerce_session_';
 
 		// Append admin-configured cookie exclusions (e.g. cmplz_ for Complianz/GDPR plugins).
 		// Defense-in-depth: never trust DB/options values here: sanitize + preg_quote before

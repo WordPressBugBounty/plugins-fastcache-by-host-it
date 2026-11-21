@@ -59,10 +59,10 @@ class HPublic {
 				$this,
 				"purgeCache"
 		) );
-		add_action ( "wp_ajax_nopriv_hstPurgeCache", array (
-				$this,
-				"purgeCache"
-		) );
+		// SEC-003: the CDN purge must never be reachable by anonymous visitors. The nonce gate alone
+		// is not authentication: the 'ajax-nonce' is identical for all logged-out users and is printed
+		// in every page (ajax_var.nonce), so a nopriv handler is effectively public. Remove nopriv and
+		// enforce a capability check in purgeCache().
 		add_action ( "wp_ajax_testCache", array (
 				$this,
 				"testCache"
@@ -644,6 +644,10 @@ class HPublic {
 	}
 	public function purgeCache() {
 		$logger = new \FastCache\Host\HCommon ();
+		// SEC-003: require an authenticated user able to manage content; anonymous/subscriber are rejected.
+		if ( ! is_user_logged_in () || ! current_user_can ( 'edit_posts' ) ) {
+			wp_send_json_error ( __ ( 'Unauthorized', 'fastcache' ), 403 );
+		}
 		if (! isset ( $_POST ['nonce'] ) || ! wp_verify_nonce ( $_POST ['nonce'], 'ajax-nonce' )) {
 			die ( __ ( 'Some security checks failed, we recommend contacting plugin support!' ) );
 		}
