@@ -45,6 +45,14 @@ class Buffer
 	public $name = null;
 
 	/**
+	 * Stream context injected by PHP when the wrapper is opened.
+	 * Declared explicitly for PHP 8.2+ (dynamic properties deprecated; PHP 8.6 warns).
+	 *
+	 * @var resource|null
+	 */
+	public $context = null;
+
+	/**
 	 * Should I register the fastcache:// stream wrapper
 	 *
 	 * @return  bool  True if the stream wrapper can be registered
@@ -150,9 +158,9 @@ class Buffer
 		$this->name     = $url['host'] . $url['path'];
 		$this->position = 0;
 
-		if (!isset(static::$buffers[$this->name]))
+		if (!isset(static::$buffers[$this->name]) || static::$buffers[$this->name] === null)
 		{
-			static::$buffers[$this->name] = null;
+			static::$buffers[$this->name] = '';
 		}
 
 		return true;
@@ -179,7 +187,7 @@ class Buffer
 			'uid'     => 0,
 			'gid'     => 0,
 			'rdev'    => 0,
-			'size'    => strlen(static::$buffers[$this->name]),
+			'size'    => strlen((string) (static::$buffers[$this->name] ?? '')),
 			'atime'   => 0,
 			'mtime'   => 0,
 			'ctime'   => 0,
@@ -202,7 +210,8 @@ class Buffer
 	 */
 	public function stream_read($count)
 	{
-		$ret            = substr(static::$buffers[$this->name], $this->position, $count);
+		$current        = (string) (static::$buffers[$this->name] ?? '');
+		$ret            = substr($current, $this->position, $count);
 		$this->position += strlen($ret);
 
 		return $ret;
@@ -220,8 +229,9 @@ class Buffer
 	 */
 	public function stream_write($data)
 	{
-		$left                         = substr(static::$buffers[$this->name], 0, $this->position);
-		$right                        = substr(static::$buffers[$this->name], $this->position + strlen($data));
+		$current = (string) (static::$buffers[$this->name] ?? '');
+		$left                         = substr($current, 0, $this->position);
+		$right                        = substr($current, $this->position + strlen($data));
 		static::$buffers[$this->name] = $left . $data . $right;
 		$this->position               += strlen($data);
 
@@ -251,7 +261,7 @@ class Buffer
 	 */
 	public function stream_eof()
 	{
-		return $this->position >= strlen(static::$buffers[$this->name]);
+		return $this->position >= strlen((string) (static::$buffers[$this->name] ?? ''));
 	}
 
 	/**
@@ -268,10 +278,12 @@ class Buffer
 	 */
 	public function stream_seek($offset, $whence)
 	{
+		$length = strlen((string) (static::$buffers[$this->name] ?? ''));
+
 		switch ($whence)
 		{
 			case SEEK_SET:
-				if ($offset < strlen(static::$buffers[$this->name]) && $offset >= 0)
+				if ($offset < $length && $offset >= 0)
 				{
 					$this->position = $offset;
 
@@ -297,9 +309,9 @@ class Buffer
 				break;
 
 			case SEEK_END:
-				if (strlen(static::$buffers[$this->name]) + $offset >= 0)
+				if ($length + $offset >= 0)
 				{
-					$this->position = strlen(static::$buffers[$this->name]) + $offset;
+					$this->position = $length + $offset;
 
 					return true;
 				}
@@ -318,10 +330,34 @@ class Buffer
 	{
 		return true;
 	}
+
+	/**
+	 * Flush stream buffers.
+	 *
+	 * Required on PHP 8.6+: file_put_contents()/fclose() treat a missing
+	 * stream_flush() as a failed flush and return false even when all bytes
+	 * were written (WordPress 7.2 / PHP 8.6 compatibility).
+	 *
+	 * @return  boolean
+	 *
+	 * @see     streamWrapper::stream_flush
+	 */
+	public function stream_flush()
+	{
+		return true;
+	}
 }
 
-// Register the stream
+// Register the stream protocols used by CompilingEngine / Ftp (fastcache://)
+// and keep the historical AWF alias for backward compatibility.
 if (Buffer::canRegisterWrapper())
 {
-	stream_wrapper_register("awf", "\\FastCacheFramework\\Utils\\Buffer");
+	if (!in_array('fastcache', stream_get_wrappers(), true))
+	{
+		stream_wrapper_register('fastcache', '\\FastCacheFramework\\Utils\\Buffer');
+	}
+	if (!in_array('awf', stream_get_wrappers(), true))
+	{
+		stream_wrapper_register('awf', '\\FastCacheFramework\\Utils\\Buffer');
+	}
 }

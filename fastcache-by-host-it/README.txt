@@ -2,9 +2,9 @@
 Contributors: Hostspa
 Tags: cache, speed, seo, cdn, varnish
 Requires at least: 6.0.0
-Tested up to: 7.0
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable Tag: 1.7.16
+Stable Tag: 1.7.17
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -151,6 +151,10 @@ R: È fortemente consigliato rimuovere altri plugin di caching.
 15. Menu
 
 == Changelog ==
+1.7.17
+Compatibilità: verificato con WordPress 7.2.
+Corretto il wrapper di stream usato come fallback per i template compilati: ora registra correttamente il protocollo `fastcache://` e implementa `stream_flush()`, necessario su PHP 8.6 affinché scrittura e chiusura dello stream non falliscano.
+
 1.7.16
 Sicurezza: la pulizia della cache CDN tramite richiesta AJAX ora richiede un utente autenticato con permessi di gestione dei contenuti. In precedenza poteva essere avviata senza autenticazione, permettendo di svuotare ripetutamente la cache CDN e sovraccaricare il sito.
 Sicurezza: le pagine protette da password non vengono più salvate nella cache condivisa. In precedenza, se il primo a visitare la pagina dopo uno svuotamento era un utente che aveva inserito la password, la versione sbloccata poteva essere servita ai visitatori anonimi. Lo stesso vale per i moduli dei commenti precompilati con i dati di chi ha commentato. Nessuna impostazione da modificare.
