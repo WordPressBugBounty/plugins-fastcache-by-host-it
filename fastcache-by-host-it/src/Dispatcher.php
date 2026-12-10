@@ -224,6 +224,9 @@ abstract class Dispatcher {
 		\FastCache\ObjectCache\DropinManager::uninstall ();
 
 		delete_option ( FASTCACHEHOST_HOST_PLUGINNAME_SETTINGS );
+		delete_option ( \FastCache\Platform\Telemetry::INSTALL_ID_OPTION );
+		delete_option ( \FastCache\Platform\Telemetry::DEDUPE_OPTION );
+		delete_option ( \FastCache\Platform\Telemetry::OPT_OUT_OPTION );
 		try {
 			Cache::deleteCache ();
 		} catch ( Exception $e ) {

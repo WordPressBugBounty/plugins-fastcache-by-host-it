@@ -225,6 +225,7 @@ return array(
     'FastCache\\Platform\\Plugin' => $baseDir . '/src/core/Platform/Plugin.php',
     'FastCache\\Platform\\Profiler' => $baseDir . '/src/core/Platform/Profiler.php',
     'FastCache\\Platform\\Settings' => $baseDir . '/src/core/Platform/Settings.php',
+    'FastCache\\Platform\\Telemetry' => $baseDir . '/src/Core/Platform/Telemetry.php',
     'FastCache\\Platform\\Uri' => $baseDir . '/src/core/Platform/Uri.php',
     'FastCache\\Platform\\Utility' => $baseDir . '/src/core/Platform/Utility.php',
 	'FastCache\\ObjectCache\\BackendDetector' => $baseDir . '/src/ObjectCache/BackendDetector.php',

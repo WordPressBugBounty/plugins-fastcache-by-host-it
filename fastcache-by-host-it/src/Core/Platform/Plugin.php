@@ -222,40 +222,14 @@ class Plugin implements PluginInterface
 		delete_option( 'fastcache_upgrade_lock' );
 	}
 
-	public static function hookToLicense($action){
-		// check if lic.host.it/index.html is reachable and reply with text/html "OK"
-		// with 1 second of timeout
-		
-		$url = FASTCACHE_HOST_LICENSE_SERVER_URL ;
-		// fwrite($h, $url . PHP_EOL);
-
-		$ch = curl_init();
-		curl_setopt($ch, CURLOPT_URL, $url);
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-		curl_setopt($ch, CURLOPT_TIMEOUT, 1);
-		$response = curl_exec($ch);
-		// fwrite($h, "2 - " .  $response. PHP_EOL);
-
-		curl_close($ch);
-		if($response != 'OK') {
-			return;
-		}
-		$ch = curl_init();
-		curl_setopt($ch, CURLOPT_URL,  FASTCACHE_HOST_LICENSE_SERVER_URL);
-		curl_setopt($ch, CURLOPT_POST, 1);
-		curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query([
-			'action' => $action,
-			'site_url' => get_site_url(),
-			'home_url'=> get_home_url(),
-			'plugin_version'=> FASTCACHE_VERSION,
-			'plugin_name'=> FASTCACHEHOST_HOST_PLUGINNAME,
-			'plugin_slug'=> FASTCACHEHOST_HOST_PLUGINNAME,
-			'plugin_type'=> 'wordpress',
-			'admin_url'=> get_admin_url(),
-			'admin_email'=> get_option('admin_email')
-		]));
-		curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-		$response = curl_exec($ch);
-
+	/**
+	 * Lifecycle telemetry to lic.host.it (always on; labelled by environment channel).
+	 *
+	 * @param string $action install|activate|update|deactivate|uninstall
+	 * @return void
+	 */
+	public static function hookToLicense( $action )
+	{
+		Telemetry::track( $action );
 	}
 }

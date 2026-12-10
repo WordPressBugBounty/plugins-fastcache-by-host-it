@@ -184,7 +184,7 @@ HTML;
 	 */
 	public static function add_action_link( $links, $file ) {
 		// Add link to docs.
-		$faq_link = '<a href="http://assistenza.host.it/area-tecnica/fastcache/pluginwordpress" target="_blank">' . __( 'FAQ', 'fastcache' ) . '</a>';
+		$faq_link = '<a href="https://assistenza.host.it/area-tecnica/plugin-host/wordpress/fastcache/faq" target="_blank">' . __( 'FAQ', 'fastcache' ) . '</a>';
 		array_push( $links, $faq_link );
 		
 		return $links;

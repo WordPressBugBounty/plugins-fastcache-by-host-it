@@ -263,6 +263,7 @@ class ComposerStaticInitFastCachef5333689cg54h68c04081b08634g46h {
 			'FastCache\\Platform\\Plugin' => __DIR__ . '/../..' . '/src/Core/Platform/Plugin.php',
 			'FastCache\\Platform\\Profiler' => __DIR__ . '/../..' . '/src/Core/Platform/Profiler.php',
 			'FastCache\\Platform\\Settings' => __DIR__ . '/../..' . '/src/Core/Platform/Settings.php',
+			'FastCache\\Platform\\Telemetry' => __DIR__ . '/../..' . '/src/Core/Platform/Telemetry.php',
 			'FastCache\\Platform\\Uri' => __DIR__ . '/../..' . '/src/Core/Platform/Uri.php',
 			'FastCache\\Platform\\Utility' => __DIR__ . '/../..' . '/src/Core/Platform/Utility.php',
 			'FastCache\\ObjectCache\\BackendDetector' => __DIR__ . '/../..' . '/src/ObjectCache/BackendDetector.php',

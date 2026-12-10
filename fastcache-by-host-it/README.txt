@@ -4,7 +4,7 @@ Tags: cache, speed, seo, cdn, varnish
 Requires at least: 6.0.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable Tag: 1.7.17
+Stable Tag: 1.7.18
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -84,7 +84,7 @@ FastCache è un prodotto **100% italiano**:
 - documentazione e supporto tecnico in lingua italiana.
 
 Documentazione ufficiale:
-https://assistenza.host.it/area-tecnica/fastcache/pluginwordpress
+https://assistenza.host.it/area-tecnica/plugin-host/wordpress/fastcache
 
 ### Compatibilità
 
@@ -151,6 +151,9 @@ R: È fortemente consigliato rimuovere altri plugin di caching.
 15. Menu
 
 == Changelog ==
+1.7.18
+Migliorata la classificazione del contesto nelle comunicazioni di monitoraggio del plugin verso i servizi Host.it, così da distinguere meglio ambienti di laboratorio e produzione. Nessuna modifica alle impostazioni utente.
+
 1.7.17
 Compatibilità: verificato con WordPress 7.2.
 Corretto il wrapper di stream usato come fallback per i template compilati: ora registra correttamente il protocollo `fastcache://` e implementa `stream_flush()`, necessario su PHP 8.6 affinché scrittura e chiusura dello stream non falliscano.
@@ -444,8 +447,9 @@ Purge cache on save / update / delete / comment / pingback / trackback / publish
 Internal BETA
 
 == Upgrade Notice ==
-Documentazione: https://assistenza.host.it/area-tecnica/fastcache/pluginwordpress
-Guida all'installazione: https://assistenza.host.it/area-tecnica/fastcache/pluginwordpress
-FAQ: https://assistenza.host.it/area-tecnica/fastcache/pluginwordpress
+Documentazione: https://assistenza.host.it/area-tecnica/plugin-host/wordpress/fastcache
+Guida all'installazione: https://assistenza.host.it/area-tecnica/plugin-host/wordpress/fastcache/installazione
+FAQ: https://assistenza.host.it/area-tecnica/plugin-host/wordpress/fastcache/faq
+Release notes: https://assistenza.host.it/area-tecnica/plugin-host/wordpress/fastcache/release-notes
 Supporto https://host.it/supporto.
 Note: FastCache è un plugin sviluppato da HOST S.p.a. (Host.it).
