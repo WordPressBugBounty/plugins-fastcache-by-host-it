@@ -4,7 +4,7 @@ Tags: cache, speed, seo, cdn, varnish
 Requires at least: 6.0.0
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable Tag: 1.7.18
+Stable Tag: 1.7.19
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -151,6 +151,9 @@ R: È fortemente consigliato rimuovere altri plugin di caching.
 15. Menu
 
 == Changelog ==
+1.7.19
+Alla prima attivazione del plugin, le comunicazioni di monitoraggio includono anche l'evento di attivazione (oltre all'installazione), così da distinguere correttamente i siti in cui il plugin risulta attivo. Nessuna modifica alle impostazioni utente.
+
 1.7.18
 Migliorata la classificazione del contesto nelle comunicazioni di monitoraggio del plugin verso i servizi Host.it, così da distinguere meglio ambienti di laboratorio e produzione. Nessuna modifica alle impostazioni utente.
 

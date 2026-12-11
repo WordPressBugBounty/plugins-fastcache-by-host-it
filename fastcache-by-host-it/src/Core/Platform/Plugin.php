@@ -108,12 +108,13 @@ class Plugin implements PluginInterface
 		if(!isset($currentSettings['htaccess_cache_enable']) || (isset($currentSettings['htaccess_cache_enable']) && (int)$currentSettings['htaccess_cache_enable'] == 1)) {
 			self::setHtaccessCacheEnableSwitch(true);
 		}
+		// First activation (no settings yet): install + activate, so Lab knows the plugin is active.
+		// Re-activation with existing settings: activate only. (Same contract as FastSMTP.)
 		$settings = get_option(FASTCACHEHOST_HOST_PLUGINNAME_SETTINGS);
-		if (!$settings) {
-			self::hookToLicense('install');
-		} else {
-			self::hookToLicense('activate');
+		if ( ! $settings ) {
+			self::hookToLicense( 'install' );
 		}
+		self::hookToLicense( 'activate' );
 	}
 	public static function update(): void {
 		self::hookToLicense('update');
